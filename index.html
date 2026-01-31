@@ -1,39 +1,81 @@
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="h-full">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>S.A.R.A. v3.0 Final Core</title>
+    <title>S.A.R.A. Synthetic Intelligence</title>
     
-    <!-- PWA & Mobile Optimization -->
-    <meta name="theme-color" content="#050505">
+    <!-- Tailwind CSS para el procesamiento de clases en tiempo real -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- PWA & WebView Optimization -->
+    <meta name="theme-color" content="#000000">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="SARA">
+    <meta name="msapplication-TileColor" content="#000000">
     <link rel="manifest" href="manifest.json">
     
     <script type="importmap">
-    {
-      "imports": {
-        "react/": "https://esm.sh/react@^19.2.4/",
-        "react": "https://esm.sh/react@^19.2.4",
-        "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
-        "@google/genai": "https://esm.sh/@google/genai@^1.39.0",
-        "lucide-react": "https://esm.sh/lucide-react@^0.563.0"
-      }
-    }
-    </script>
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.0.0",
+    "react-dom": "https://esm.sh/react-dom@19.0.0",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+    "@google/genai": "https://esm.sh/@google/genai@1.39.0",
+    "lucide-react": "https://esm.sh/lucide-react@0.460.0?deps=react@19.0.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/"
+  }
+}
+</script>
+    
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap');
+        
+        :root {
+            --sara-bg: #000000;
+            --sara-cyan: #06b6d4;
+        }
+
         body {
             margin: 0;
             padding: 0;
-            background-color: #050505;
+            background-color: var(--sara-bg);
+            font-family: 'JetBrains Mono', monospace;
+            color: #a1a1aa;
             -webkit-tap-highlight-color: transparent;
-            overscroll-behavior-y: contain;
+            overscroll-behavior: none;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Ocultar scrollbars en toda la app */
+        ::-webkit-scrollbar { display: none; }
+        * { -ms-overflow-style: none; scrollbar-width: none; }
+
+        #root { height: 100%; width: 100%; }
+
+        .sara-glow {
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);
+        }
+        
+        .safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        /* WebView 2 Fix for flickering */
+        .wv-stable {
+            backface-visibility: hidden;
+            transform: translateZ(0);
         }
     </style>
 </head>
-<body>
+<body class="h-full wv-stable">
     <div id="root"></div>
     <script type="module" src="index.tsx"></script>
 </body>
